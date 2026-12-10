@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Photo to PDF</string>
+
+    <!-- Home -->
+    <string name="home_empty_title">Turn photos into clean PDFs</string>
+    <string name="home_empty_body">Photograph each page of your document. The page edges are found automatically, and every page is straightened and cleaned up.</string>
+    <string name="privacy_note">Works offline. Your photos never leave this device.</string>
+    <string name="home_hint">Tap a page to adjust it</string>
+    <plurals name="page_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <string name="page_label">Page %1$d</string>
+    <string name="page_options">Options for page %1$d</string>
+    <string name="preparing_photos">Preparing photos…</string>
+
+    <string name="action_take_photo">Take photo</string>
+    <string name="action_choose_from_gallery">Choose from gallery</string>
+    <string name="action_camera">Camera</string>
+    <string name="action_gallery">Gallery</string>
+    <string name="action_create_pdf">Create PDF</string>
+    <string name="action_new_document">New document</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_move_earlier">Move earlier</string>
+    <string name="action_move_later">Move later</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="clear_dialog_title">Start a new document?</string>
+    <string name="clear_dialog_text">All pages of the current document will be removed. PDFs you have already saved are not affected.</string>
+    <string name="clear_dialog_confirm">Remove pages</string>
+
+    <!-- Editor -->
+    <string name="editor_crop_title">Adjust corners</string>
+    <string name="editor_crop_hint">Drag the corners onto the edges of the page.</string>
+    <string name="editor_enhance_title">Enhance</string>
+    <string name="editor_step">Step %1$d of %2$d</string>
+    <string name="action_auto_detect">Auto-detect</string>
+    <string name="action_whole_photo">Whole photo</string>
+    <string name="action_next">Next</string>
+    <string name="action_back">Back</string>
+    <string name="action_add_page">Add page</string>
+    <string name="action_save_changes">Save</string>
+    <string name="action_rotate_left">Rotate left</string>
+    <string name="action_rotate_right">Rotate right</string>
+    <string name="action_close">Close</string>
+    <string name="filter_original">Original</string>
+    <string name="filter_enhanced">Enhanced</string>
+    <string name="filter_grayscale">Grayscale</string>
+    <string name="filter_black_and_white">Black &amp; white</string>
+    <string name="page_preview">Preview of the finished page</string>
+    <string name="photo_with_crop">Photo with the selected page area</string>
+
+    <!-- Export -->
+    <string name="export_title">Create PDF</string>
+    <string name="export_file_name">File name</string>
+    <string name="export_page_size">Page size</string>
+    <string name="format_a4">A4</string>
+    <string name="format_letter">Letter</string>
+    <string name="format_fit_to_image">Photo size</string>
+    <string name="export_failed">The PDF could not be created. Please try again.</string>
+    <string name="export_in_progress">Creating PDF…</string>
+    <string name="export_progress">Page %1$d of %2$d</string>
+    <string name="export_ready">PDF ready</string>
+    <string name="export_summary">%1$s · %2$s</string>
+    <string name="action_save_to_device">Save to device</string>
+    <string name="action_share">Share</string>
+    <string name="action_done">Done</string>
+    <string name="save_status_saving">Saving…</string>
+    <string name="save_status_saved">Saved.</string>
+    <string name="save_status_failed">The PDF could not be saved.</string>
+    <string name="share_title">Share PDF</string>
+
+    <!-- Messages -->
+    <string name="message_import_failed">The photo could not be opened.</string>
+    <plurals name="message_some_imports_failed">
+        <item quantity="one">%d photo could not be opened.</item>
+        <item quantity="other">%d photos could not be opened.</item>
+    </plurals>
+    <plurals name="message_pages_added">
+        <item quantity="one">%d page added. Tap it to adjust it.</item>
+        <item quantity="other">%d pages added. Tap a page to adjust it.</item>
+    </plurals>
+    <string name="message_no_camera">No camera app was found.</string>
+</resources>

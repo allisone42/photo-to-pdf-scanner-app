@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Foto zu PDF</string>
+
+    <!-- Home -->
+    <string name="home_empty_title">Aus Fotos werden saubere PDFs</string>
+    <string name="home_empty_body">Fotografiere jede Seite deines Dokuments. Die Seitenränder werden automatisch erkannt, und jede Seite wird begradigt und aufbereitet.</string>
+    <string name="privacy_note">Funktioniert offline. Deine Fotos verlassen nie dieses Gerät.</string>
+    <string name="home_hint">Tippe auf eine Seite, um sie anzupassen</string>
+    <plurals name="page_count">
+        <item quantity="one">%d Seite</item>
+        <item quantity="other">%d Seiten</item>
+    </plurals>
+    <string name="page_label">Seite %1$d</string>
+    <string name="page_options">Optionen für Seite %1$d</string>
+    <string name="preparing_photos">Fotos werden vorbereitet…</string>
+
+    <string name="action_take_photo">Foto aufnehmen</string>
+    <string name="action_choose_from_gallery">Aus Galerie wählen</string>
+    <string name="action_camera">Kamera</string>
+    <string name="action_gallery">Galerie</string>
+    <string name="action_create_pdf">PDF erstellen</string>
+    <string name="action_new_document">Neues Dokument</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_move_earlier">Nach vorne</string>
+    <string name="action_move_later">Nach hinten</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_cancel">Abbrechen</string>
+
+    <string name="clear_dialog_title">Neues Dokument beginnen?</string>
+    <string name="clear_dialog_text">Alle Seiten des aktuellen Dokuments werden entfernt. Bereits gespeicherte PDFs bleiben erhalten.</string>
+    <string name="clear_dialog_confirm">Seiten entfernen</string>
+
+    <!-- Editor -->
+    <string name="editor_crop_title">Ecken anpassen</string>
+    <string name="editor_crop_hint">Ziehe die Ecken auf die Ränder der Seite.</string>
+    <string name="editor_enhance_title">Verbessern</string>
+    <string name="editor_step">Schritt %1$d von %2$d</string>
+    <string name="action_auto_detect">Automatisch</string>
+    <string name="action_whole_photo">Ganzes Foto</string>
+    <string name="action_next">Weiter</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_add_page">Seite hinzufügen</string>
+    <string name="action_save_changes">Speichern</string>
+    <string name="action_rotate_left">Nach links drehen</string>
+    <string name="action_rotate_right">Nach rechts drehen</string>
+    <string name="action_close">Schließen</string>
+    <string name="filter_original">Original</string>
+    <string name="filter_enhanced">Verbessert</string>
+    <string name="filter_grayscale">Graustufen</string>
+    <string name="filter_black_and_white">Schwarz-Weiß</string>
+    <string name="page_preview">Vorschau der fertigen Seite</string>
+    <string name="photo_with_crop">Foto mit dem gewählten Seitenbereich</string>
+
+    <!-- Export -->
+    <string name="export_title">PDF erstellen</string>
+    <string name="export_file_name">Dateiname</string>
+    <string name="export_page_size">Seitengröße</string>
+    <string name="format_a4">A4</string>
+    <string name="format_letter">Letter</string>
+    <string name="format_fit_to_image">Fotogröße</string>
+    <string name="export_failed">Das PDF konnte nicht erstellt werden. Bitte versuche es erneut.</string>
+    <string name="export_in_progress">PDF wird erstellt…</string>
+    <string name="export_progress">Seite %1$d von %2$d</string>
+    <string name="export_ready">PDF ist fertig</string>
+    <string name="export_summary">%1$s · %2$s</string>
+    <string name="action_save_to_device">Auf Gerät speichern</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_done">Fertig</string>
+    <string name="save_status_saving">Wird gespeichert…</string>
+    <string name="save_status_saved">Gespeichert.</string>
+    <string name="save_status_failed">Das PDF konnte nicht gespeichert werden.</string>
+    <string name="share_title">PDF teilen</string>
+
+    <!-- Messages -->
+    <string name="message_import_failed">Das Foto konnte nicht geöffnet werden.</string>
+    <plurals name="message_some_imports_failed">
+        <item quantity="one">%d Foto konnte nicht geöffnet werden.</item>
+        <item quantity="other">%d Fotos konnten nicht geöffnet werden.</item>
+    </plurals>
+    <plurals name="message_pages_added">
+        <item quantity="one">%d Seite hinzugefügt. Tippe darauf, um sie anzupassen.</item>
+        <item quantity="other">%d Seiten hinzugefügt. Tippe auf eine Seite, um sie anzupassen.</item>
+    </plurals>
+    <string name="message_no_camera">Es wurde keine Kamera-App gefunden.</string>
+</resources>

@@ -1,0 +1,123 @@
+# Photo to PDF
+
+An Android app that turns photos of paper documents into clean PDF files.
+Everything happens on the phone: the app has no internet access and asks for no permissions.
+
+## Using the app
+
+1. **Add pages.** Tap *Camera* to photograph a page, or *Gallery* to pick existing photos (up to 50 at once).
+2. **Adjust the crop.** The app finds the edges of the page by itself. Drag the corner handles to correct them;
+   a magnifier shows the area under your finger.
+3. **Enhance.** Choose *Enhanced* (default), *Original*, *Grayscale* or *Black & white*, and rotate if needed.
+4. **Create the PDF.** Tap *Create PDF*, choose a file name and a page size (*A4*, *Letter* or *Photo size*),
+   then tap *Save to device* or *Share*.
+
+On the overview you can reorder, edit and delete pages. The current document is kept when the app is closed,
+until you start a new document.
+
+## Privacy
+
+- The manifest declares **no permissions**: there is no `INTERNET` permission, so nothing can leave the device.
+- Photos are taken by the system camera app and picked with the system photo picker. PDFs are saved with the
+  system file dialog. None of these needs a permission.
+- Scans are excluded from cloud backup and device transfer.
+
+## Architecture
+
+The project has two Gradle modules with a strict dependency direction: `app` depends on `domain`, never the reverse.
+
+```
+domain/   pure Kotlin (no Android): models, image processing and the PDF writer, fully unit tested
+app/      Android: data layer (files, bitmaps, export) and UI layer (Jetpack Compose)
+```
+
+### `domain`: business logic
+
+| Package   | Contents |
+|-----------|----------|
+| `model`   | Immutable models: `ScanDocument`, `ScanPage`, `Quad` (crop corners), `Rotation`, `PageFilter`, `PageFormat` |
+| `image`   | `DocumentDetector` (finds the page), `ImageEnhancer` (cleans it up), `CropGeometry` (straightened page size) |
+| `pdf`     | `PdfWriter`: a small PDF 1.4 writer that embeds the JPEG pages directly; `PageLayout` fits them on a page |
+| `session` | `SessionStore` interface for keeping the document between app starts |
+| `util`    | `FileNames`: safe PDF file names |
+
+### `app`: data and UI
+
+| Package         | Contents |
+|-----------------|----------|
+| `data.image`    | Decoding photos (with EXIF orientation), perspective correction and rendering pages (`PageProcessor`) |
+| `data.document` | `DocumentRepository` (single source of truth, saves every change), `PageImporter`, JSON session store |
+| `data.export`   | `PdfExporter` and `DocumentSaver` |
+| `di`            | `AppContainer`: manual dependency injection, created once by the `Application` |
+| `ui`            | Compose screens: `home` (page overview), `editor` (crop, then enhance), `export` (bottom sheet) |
+
+The UI follows unidirectional data flow: each screen has a `ViewModel` exposing one immutable `UiState`
+as a `StateFlow` and receiving user input as a sealed `Action`. Screens are split into a *Route* (wires
+the `ViewModel` and system intents) and a stateless *Screen* (only draws state).
+
+## How the image processing works
+
+**Page detection** (`DocumentDetector`, `PaperRegion`):
+
+1. Scale the photo down to at most 400 px and convert it to brightness values.
+2. Separate bright and dark pixels with an automatically chosen threshold (Otsu's method).
+3. Take the largest bright area as the paper. Then grow it into shadowed parts of the page: shadows change
+   brightness gently, while the paper's edge is a steep step. If growing leaks into the background anyway,
+   it is discarded.
+4. Fit the largest quadrilateral into the area's convex hull. Its corners are the suggested crop.
+
+**Straightening** (`CropGeometry`, `PerspectiveCorrector`): the crop is mapped onto a rectangle. The
+rectangle's proportions are recovered from the perspective of the crop (Zhang & He, 2007), assuming a typical
+phone camera. This way a page photographed at an angle keeps its real shape.
+
+**Enhancement** (`PaperBackground`, `ImageEnhancer`):
+
+1. Estimate the paper colour everywhere on the page: on a coarse grid, average the pixels of each cell that are
+   nearly as bright as its brightest one (paper, not ink), close small gaps and smooth the result. At the page
+   edges the estimate continues the lighting's trend, so shadows are removed right up to the edge.
+2. Divide each pixel by that estimate. This removes shadows, uneven lighting and colour casts, so the paper
+   becomes white while ink keeps its colour.
+3. Apply a tone curve per filter (stronger contrast for *Black & white*).
+
+## Building
+
+Requirements: JDK 21 and the Android SDK with platform 37 (Android Studio provides both).
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+The APK is written to `app\build\outputs\apk\debug\app-debug.apk`. To install it on a phone connected with
+USB debugging enabled:
+
+```powershell
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+```
+
+Run all unit tests:
+
+```powershell
+.\gradlew.bat :domain:test :app:testDebugUnitTest
+```
+
+### Signed release build
+
+The release build is smaller and faster than the debug build (1.7 MB instead of 19 MB). Build and sign it with:
+
+```powershell
+.\build-release.ps1
+```
+
+The first run creates your signing key in `signing\photo-pdf-release.jks` and asks you to choose its password.
+Every run asks for that password when signing; it is not stored anywhere. The signed APK is written to
+`app\build\outputs\apk\release\PhotoToPdf.apk`.
+
+Keep a backup of the key file and the password. An update can only be installed over the app on a phone
+if it is signed with the same key; otherwise the app has to be uninstalled first, which deletes its pages.
+The key file is excluded from version control by `.gitignore`.
+
+To install the APK on a phone, copy it there (by cable, a cloud drive or Quick Share; Gmail blocks `.apk`
+attachments) and open it. Android asks to allow installing apps from that source, and Play Protect may warn
+about an unknown developer: choose *More details*, then *Install anyway*.
+
+Minimum Android version: 8.0 (API 26). The app is available in English and German.
