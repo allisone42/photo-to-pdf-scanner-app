@@ -2,6 +2,7 @@
 <!--
     No permissions are requested on purpose:
     - photos are taken by the system camera app and picked with the system photo picker,
+    - images shared from other apps arrive with a temporary permission to read just those images,
     - PDFs are saved with the system file dialog,
     - there is no INTERNET permission, so nothing can ever leave the device.
 -->
@@ -31,6 +32,23 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Images shared from other apps ("Share → Photo to PDF") become new pages. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+
+            <!-- The shortcuts shown when the app icon is touched and held. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <!-- Lets the camera app write photos to, and share targets read PDFs from, the app's cache. -->

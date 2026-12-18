@@ -34,7 +34,7 @@ class HomeViewModel(
     /** State that only exists while this screen is shown, unlike the document itself. */
     private data class ScreenState(
         val isImporting: Boolean = false,
-        val newPageToEdit: String? = null,
+        val newPageToEdit: NewPage? = null,
         val message: UserMessage? = null,
     )
 
@@ -70,13 +70,14 @@ class HomeViewModel(
             viewModelScope.launch { importer.discardCapture(photo) }
             return
         }
-        importPages(requestedCount = 1) { filter ->
+        importPages(requestedCount = 1, isFromCamera = true) { filter ->
             listOfNotNull(catchingFailures { importer.importCapture(photo, filter) }.getOrNull())
         }
     }
 
-    fun onImagesPicked(uris: List<Uri>) {
-        importPages(requestedCount = uris.size) { filter ->
+    /** Adds images picked in the photo picker or shared by another app. */
+    fun importImages(uris: List<Uri>) {
+        importPages(requestedCount = uris.size, isFromCamera = false) { filter ->
             uris.mapNotNull { uri -> catchingFailures { importer.importImage(uri, filter) }.getOrNull() }
         }
     }
@@ -101,7 +102,11 @@ class HomeViewModel(
      * Adds the imported pages to the document. A single new page is opened in the editor right away;
      * several pages are added directly, with their automatically detected outline.
      */
-    private fun importPages(requestedCount: Int, importAll: suspend (PageFilter) -> List<ScanPage>) {
+    private fun importPages(
+        requestedCount: Int,
+        isFromCamera: Boolean,
+        importAll: suspend (PageFilter) -> List<ScanPage>,
+    ) {
         viewModelScope.launch {
             screenState.update { it.copy(isImporting = true) }
             repository.awaitRestored()
@@ -110,7 +115,9 @@ class HomeViewModel(
             screenState.update {
                 it.copy(
                     isImporting = false,
-                    newPageToEdit = pages.singleOrNull()?.id?.takeIf { requestedCount == 1 },
+                    newPageToEdit = pages.singleOrNull()
+                        ?.takeIf { requestedCount == 1 }
+                        ?.let { page -> NewPage(page.id, isFromCamera) },
                     message = importMessage(requestedCount, pages.size),
                 )
             }

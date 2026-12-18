@@ -6,6 +6,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeDestination
 
-/** Editing one page. [isNewPage] pages are removed again if the user cancels. */
+/**
+ * Editing one page. [isNewPage] pages are removed again if the user cancels.
+ * New pages [isFromCamera] offer to photograph the next page right away.
+ */
 @Serializable
-data class EditorDestination(val pageId: String, val isNewPage: Boolean)
+data class EditorDestination(val pageId: String, val isNewPage: Boolean, val isFromCamera: Boolean = false)
+
+/** Privacy information, version and open-source licenses. */
+@Serializable
+data object AboutDestination

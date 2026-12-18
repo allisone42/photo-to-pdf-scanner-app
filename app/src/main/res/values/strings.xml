@@ -7,6 +7,7 @@
     <string name="home_empty_body">Photograph each page of your document. The page edges are found automatically, and every page is straightened and cleaned up.</string>
     <string name="privacy_note">Works offline. Your photos never leave this device.</string>
     <string name="home_hint">Tap a page to adjust it</string>
+    <string name="home_hint_reorder">Tap a page to adjust it, or touch and hold to move it</string>
     <plurals name="page_count">
         <item quantity="one">%d page</item>
         <item quantity="other">%d pages</item>
@@ -41,6 +42,7 @@
     <string name="action_next">Next</string>
     <string name="action_back">Back</string>
     <string name="action_add_page">Add page</string>
+    <string name="action_next_photo">Next photo</string>
     <string name="action_save_changes">Save</string>
     <string name="action_rotate_left">Rotate left</string>
     <string name="action_rotate_right">Rotate right</string>
@@ -83,4 +85,15 @@
         <item quantity="other">%d pages added. Tap a page to adjust it.</item>
     </plurals>
     <string name="message_no_camera">No camera app was found.</string>
+
+    <!-- About -->
+    <string name="about_title">About this app</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy_offline">This app works entirely on your device. It has no internet access and collects no data: no account, no analytics, no ads.</string>
+    <string name="about_privacy_storage">Your photos and pages stay inside the app until you remove them or start a new document, and they are not included in device backups. PDFs are only saved where you choose, or passed to the app you pick when sharing.</string>
+    <string name="about_privacy_permissions">The app needs no permissions: photos come from your camera app or the system photo picker, and PDFs are saved with the system file dialog.</string>
+    <string name="about_licenses_title">Open-source licenses</string>
+    <string name="about_licenses_intro">This app is built with the following open-source software, published under the Apache License 2.0:</string>
+    <string name="about_license_link">Read the Apache License 2.0</string>
 </resources>

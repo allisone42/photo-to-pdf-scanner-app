@@ -9,6 +9,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
+        // Also named in res/xml/shortcuts.xml; ShortcutsTest checks that both match.
         applicationId = "com.photopdf.converter"
         minSdk = 26
         targetSdk = 37
@@ -34,6 +35,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     androidResources {

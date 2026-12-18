@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Shown when the app icon is touched and held. MainActivity turns the actions into requests for the
+    home screen (see HomeRequest.kt). Android needs the application id written out as the target package;
+    ShortcutsTest checks that it matches the one in app/build.gradle.kts.
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="take_photo"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_take_photo"
+        android:shortcutShortLabel="@string/action_camera"
+        android:shortcutLongLabel="@string/action_take_photo">
+        <intent
+            android:action="com.photopdf.converter.action.TAKE_PHOTO"
+            android:targetClass="com.photopdf.converter.MainActivity"
+            android:targetPackage="com.photopdf.converter" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="pick_images"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_pick_images"
+        android:shortcutShortLabel="@string/action_gallery"
+        android:shortcutLongLabel="@string/action_choose_from_gallery">
+        <intent
+            android:action="com.photopdf.converter.action.PICK_IMAGES"
+            android:targetClass="com.photopdf.converter.MainActivity"
+            android:targetPackage="com.photopdf.converter" />
+    </shortcut>
+</shortcuts>

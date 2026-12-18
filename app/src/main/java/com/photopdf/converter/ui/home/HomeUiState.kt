@@ -8,9 +8,12 @@ data class HomeUiState(
     val isLoading: Boolean = true,
     val isImporting: Boolean = false,
     /** A page that was just added and should be opened in the editor right away. */
-    val newPageToEdit: String? = null,
+    val newPageToEdit: NewPage? = null,
     val message: UserMessage? = null,
 )
+
+/** A page that was just imported, and whether it was photographed with the camera. */
+data class NewPage(val id: String, val isFromCamera: Boolean)
 
 /** One page as shown in the page grid. [thumbnail] is null while it is still being rendered. */
 data class PageItem(
@@ -27,6 +30,7 @@ sealed interface HomeAction {
     data object PickImages : HomeAction
     data object CreatePdf : HomeAction
     data object StartNewDocument : HomeAction
+    data object OpenAbout : HomeAction
     data class EditPage(val pageId: String) : HomeAction
     data class MovePage(val pageId: String, val offset: Int) : HomeAction
     data class DeletePage(val pageId: String) : HomeAction

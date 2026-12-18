@@ -23,15 +23,20 @@ import com.photopdf.converter.ui.export.ExportAction
 import com.photopdf.converter.ui.export.ExportSheet
 import com.photopdf.converter.ui.export.ExportUiState
 import com.photopdf.converter.ui.export.ExportViewModel
+import com.photopdf.converter.ui.navigation.EditorDestination
+import com.photopdf.converter.ui.navigation.HomeRequest
 import kotlinx.coroutines.launch
 
 /**
  * Connects the home screen and the export sheet to their ViewModels and to the system
- * (camera, photo picker, file dialog, share sheet).
+ * (camera, photo picker, file dialog, share sheet), and carries out [request]s from outside the screen.
  */
 @Composable
 fun HomeRoute(
-    onOpenEditor: (pageId: String, isNewPage: Boolean) -> Unit,
+    request: HomeRequest?,
+    onRequestHandled: () -> Unit,
+    onOpenEditor: (EditorDestination) -> Unit,
+    onOpenAbout: () -> Unit,
     homeViewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory),
     exportViewModel: ExportViewModel = viewModel(factory = ExportViewModel.Factory),
 ) {
@@ -47,14 +52,22 @@ fun HomeRoute(
         onResult = homeViewModel::onPhotoCaptured,
         onCameraUnavailable = { scope.launch { snackbarHostState.showSnackbar(noCameraMessage) } },
     )
-    val pickImages = rememberPickImagesLauncher(onPicked = homeViewModel::onImagesPicked)
+    val pickImages = rememberPickImagesLauncher(onPicked = homeViewModel::importImages)
     val chooseSaveLocation = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(PDF_MIME_TYPE),
     ) { target -> target?.let(exportViewModel::saveTo) }
 
+    LaunchedEffect(request) {
+        when (val pending = request ?: return@LaunchedEffect) {
+            HomeRequest.TakePhoto -> takePhoto()
+            HomeRequest.PickImages -> pickImages()
+            is HomeRequest.ImportImages -> homeViewModel.importImages(pending.uris)
+        }
+        onRequestHandled()
+    }
     LaunchedEffect(state.newPageToEdit) {
-        state.newPageToEdit?.let { pageId ->
-            onOpenEditor(pageId, true)
+        state.newPageToEdit?.let { page ->
+            onOpenEditor(EditorDestination(page.id, isNewPage = true, isFromCamera = page.isFromCamera))
             homeViewModel.onEditorOpened()
         }
     }
@@ -69,7 +82,8 @@ fun HomeRoute(
                 HomeAction.PickImages -> pickImages()
                 HomeAction.CreatePdf -> exportViewModel.open()
                 HomeAction.StartNewDocument -> homeViewModel.startNewDocument()
-                is HomeAction.EditPage -> onOpenEditor(action.pageId, false)
+                HomeAction.OpenAbout -> onOpenAbout()
+                is HomeAction.EditPage -> onOpenEditor(EditorDestination(action.pageId, isNewPage = false))
                 is HomeAction.MovePage -> homeViewModel.movePage(action.pageId, action.offset)
                 is HomeAction.DeletePage -> homeViewModel.deletePage(action.pageId)
             }

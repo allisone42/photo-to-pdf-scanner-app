@@ -33,7 +33,12 @@ class EditorViewModel(
 ) : ViewModel() {
 
     private val destination = savedStateHandle.toRoute<EditorDestination>()
-    private val _uiState = MutableStateFlow(EditorUiState(isNewPage = destination.isNewPage))
+    private val _uiState = MutableStateFlow(
+        EditorUiState(
+            isNewPage = destination.isNewPage,
+            canTakeNextPhoto = destination.isNewPage && destination.isFromCamera,
+        ),
+    )
     val uiState: StateFlow<EditorUiState> = _uiState.asStateFlow()
 
     /** The page with all edits made so far; null until it has been loaded. */
@@ -55,7 +60,8 @@ class EditorViewModel(
             EditorAction.RotateRight -> editAndRender { it.copy(rotation = it.rotation.rotatedClockwise()) }
             EditorAction.Next -> showEnhanceStep()
             EditorAction.Back -> goBack()
-            EditorAction.Confirm -> confirm()
+            EditorAction.Confirm -> confirm(takeNextPhoto = false)
+            EditorAction.ConfirmAndTakeNextPhoto -> confirm(takeNextPhoto = true)
             EditorAction.Cancel -> cancel()
         }
     }
@@ -100,11 +106,11 @@ class EditorViewModel(
         }
     }
 
-    private fun confirm() {
+    private fun confirm(takeNextPhoto: Boolean) {
         val page = workingCopy ?: return
         viewModelScope.launch {
             repository.save(page)
-            _uiState.update { it.copy(isFinished = true) }
+            _uiState.update { it.copy(isFinished = true, isNextPhotoRequested = takeNextPhoto) }
         }
     }
 

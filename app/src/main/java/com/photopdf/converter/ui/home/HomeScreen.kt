@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.NoteAdd
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.PictureAsPdf
@@ -53,6 +54,7 @@ fun HomeScreen(
             HomeTopBar(
                 pageCount = state.pages.size,
                 onNewDocument = { isNewDocumentDialogOpen = true },
+                onOpenAbout = { onAction(HomeAction.OpenAbout) },
             )
         },
         bottomBar = {
@@ -89,7 +91,7 @@ fun HomeScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HomeTopBar(pageCount: Int, onNewDocument: () -> Unit) {
+private fun HomeTopBar(pageCount: Int, onNewDocument: () -> Unit, onOpenAbout: () -> Unit) {
     TopAppBar(
         title = {
             Column {
@@ -108,6 +110,9 @@ private fun HomeTopBar(pageCount: Int, onNewDocument: () -> Unit) {
                 IconButton(onClick = onNewDocument) {
                     Icon(Icons.AutoMirrored.Outlined.NoteAdd, contentDescription = stringResource(R.string.action_new_document))
                 }
+            }
+            IconButton(onClick = onOpenAbout) {
+                Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.about_title))
             }
         },
     )

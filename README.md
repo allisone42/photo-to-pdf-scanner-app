@@ -6,20 +6,27 @@ Everything happens on the phone: the app has no internet access and asks for no 
 ## Using the app
 
 1. **Add pages.** Tap *Camera* to photograph a page, or *Gallery* to pick existing photos (up to 50 at once).
+   You can also share photos to the app from any other app, such as your gallery or a messenger.
 2. **Adjust the crop.** The app finds the edges of the page by itself. Drag the corner handles to correct them;
    a magnifier shows the area under your finger.
 3. **Enhance.** Choose *Enhanced* (default), *Original*, *Grayscale* or *Black & white*, and rotate if needed.
+   For a page you just photographed, *Next photo* adds it and opens the camera for the next page right away.
 4. **Create the PDF.** Tap *Create PDF*, choose a file name and a page size (*A4*, *Letter* or *Photo size*),
    then tap *Save to device* or *Share*.
 
-On the overview you can reorder, edit and delete pages. The current document is kept when the app is closed,
-until you start a new document.
+On the overview you can edit and delete pages, and touch and hold a page to drag it to a new place.
+The current document is kept when the app is closed, until you start a new document.
+
+Touch and hold the app icon to go straight to *Take photo* or *Choose from gallery*. The ⓘ button on the
+overview shows the version, how the app handles your data, and the open-source licenses.
 
 ## Privacy
 
 - The manifest declares **no permissions**: there is no `INTERNET` permission, so nothing can leave the device.
 - Photos are taken by the system camera app and picked with the system photo picker. PDFs are saved with the
   system file dialog. None of these needs a permission.
+- Photos shared from other apps come with a temporary read grant for just those photos. The app accepts only
+  `content://` links, never file paths, so a shared link cannot point it at its own private files.
 - Scans are excluded from cloud backup and device transfer.
 
 ## Architecture
@@ -49,7 +56,8 @@ app/      Android: data layer (files, bitmaps, export) and UI layer (Jetpack Com
 | `data.document` | `DocumentRepository` (single source of truth, saves every change), `PageImporter`, JSON session store |
 | `data.export`   | `PdfExporter` and `DocumentSaver` |
 | `di`            | `AppContainer`: manual dependency injection, created once by the `Application` |
-| `ui`            | Compose screens: `home` (page overview), `editor` (crop, then enhance), `export` (bottom sheet) |
+| `ui`            | Compose screens: `home` (page overview), `editor` (crop, then enhance), `export` (bottom sheet), `about` |
+| `ui.navigation` | Destinations, and `HomeRequest`: what app shortcuts and shared photos ask the overview to do |
 
 The UI follows unidirectional data flow: each screen has a `ViewModel` exposing one immutable `UiState`
 as a `StateFlow` and receiving user input as a sealed `Action`. Screens are split into a *Route* (wires

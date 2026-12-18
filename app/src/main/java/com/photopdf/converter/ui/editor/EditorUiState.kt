@@ -9,6 +9,8 @@ enum class EditorStep { CROP, ENHANCE }
 
 data class EditorUiState(
     val isNewPage: Boolean,
+    /** True for a new page from the camera: it can be added and the next page photographed in one go. */
+    val canTakeNextPhoto: Boolean = false,
     val step: EditorStep = EditorStep.CROP,
     val crop: Quad? = null,
     val filter: PageFilter = PageFilter.DEFAULT,
@@ -20,6 +22,8 @@ data class EditorUiState(
     val isDetecting: Boolean = false,
     /** True once the editor should close, after saving or cancelling. */
     val isFinished: Boolean = false,
+    /** True if the camera should open for the next page once the editor has closed. */
+    val isNextPhotoRequested: Boolean = false,
 )
 
 /** Everything the user can do in the editor. */
@@ -33,5 +37,6 @@ sealed interface EditorAction {
     data object Next : EditorAction
     data object Back : EditorAction
     data object Confirm : EditorAction
+    data object ConfirmAndTakeNextPhoto : EditorAction
     data object Cancel : EditorAction
 }

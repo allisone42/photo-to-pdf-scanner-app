@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CropFree
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -47,12 +48,12 @@ import com.photopdf.converter.R
 
 @Composable
 fun EditorRoute(
-    onFinished: () -> Unit,
+    onFinished: (takeNextPhoto: Boolean) -> Unit,
     viewModel: EditorViewModel = viewModel(factory = EditorViewModel.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(state.isFinished) {
-        if (state.isFinished) onFinished()
+        if (state.isFinished) onFinished(state.isNextPhotoRequested)
     }
     EditorScreen(state = state, onAction = viewModel::onAction)
 }
@@ -171,6 +172,14 @@ private fun EditorBottomBar(state: EditorUiState, onAction: (EditorAction) -> Un
                 }
                 Button(onClick = { onAction(EditorAction.Next) }, enabled = state.photo != null, modifier = buttonModifier) {
                     Text(stringResource(R.string.action_next))
+                }
+            } else if (state.canTakeNextPhoto) {
+                // Photographing a multi-page document: going back stays possible with the arrow at the top.
+                FilledTonalButton(onClick = { onAction(EditorAction.ConfirmAndTakeNextPhoto) }, modifier = buttonModifier) {
+                    ButtonContent(Icons.Outlined.PhotoCamera, stringResource(R.string.action_next_photo))
+                }
+                Button(onClick = { onAction(EditorAction.Confirm) }, modifier = buttonModifier) {
+                    ButtonContent(Icons.Outlined.Check, stringResource(R.string.action_add_page))
                 }
             } else {
                 OutlinedButton(onClick = { onAction(EditorAction.Back) }, modifier = buttonModifier) {
