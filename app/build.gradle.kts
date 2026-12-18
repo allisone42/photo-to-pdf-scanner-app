@@ -35,6 +35,12 @@ android {
     buildFeatures {
         compose = true
     }
+
+    androidResources {
+        // Lists the app's languages for Android 13+'s per-app language setting.
+        // The default language of the values/ folder is declared in res/resources.properties.
+        generateLocaleConfig = true
+    }
 }
 
 dependencies {
