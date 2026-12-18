@@ -129,3 +129,13 @@ attachments) and open it. Android asks to allow installing apps from that source
 about an unknown developer: choose *More details*, then *Install anyway*.
 
 Minimum Android version: 8.0 (API 26). The app is available in English and German.
+
+## App icon
+
+The icon is an embroidered patch in moss green with a page labelled *PDF*, in the colours of the
+Pixelentdecker projects. It is an adaptive icon made of three vector drawables in `app/src/main/res/drawable`:
+`ic_launcher_background` (the patch), `ic_launcher_foreground` (the page) and `ic_launcher_monochrome`
+(the one-colour version for themed icons on Android 13 and newer).
+
+For the Play Store listing, `play-store/icon-512.png` is the 512 × 512 px store icon (Google Play rounds its
+corners itself), and `play-store/icon.svg` is the same artwork as a vector file.
