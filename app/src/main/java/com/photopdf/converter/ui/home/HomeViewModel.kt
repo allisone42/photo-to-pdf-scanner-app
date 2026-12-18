@@ -10,6 +10,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.photopdf.converter.data.document.DocumentRepository
 import com.photopdf.converter.data.document.PageImporter
 import com.photopdf.converter.data.image.PageProcessor
+import com.photopdf.converter.data.tour.Tour
+import com.photopdf.converter.data.tour.TourProgress
 import com.photopdf.converter.domain.model.PageFilter
 import com.photopdf.converter.domain.model.ScanDocument
 import com.photopdf.converter.domain.model.ScanPage
@@ -29,6 +31,7 @@ class HomeViewModel(
     private val repository: DocumentRepository,
     private val importer: PageImporter,
     private val processor: PageProcessor,
+    private val tours: TourProgress,
 ) : ViewModel() {
 
     /** State that only exists while this screen is shown, unlike the document itself. */
@@ -47,13 +50,15 @@ class HomeViewModel(
         repository.isRestored,
         thumbnails,
         screenState,
-    ) { document, isRestored, thumbnails, screen ->
+        tours.seen,
+    ) { document, isRestored, thumbnails, screen, seenTours ->
         HomeUiState(
             pages = document.toPageItems(thumbnails),
             isLoading = !isRestored,
             isImporting = screen.isImporting,
             newPageToEdit = screen.newPageToEdit,
             message = screen.message,
+            tour = tourFor(document, isRestored, screen, seenTours),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), HomeUiState())
 
@@ -96,6 +101,19 @@ class HomeViewModel(
 
     fun startNewDocument() {
         viewModelScope.launch { repository.clear() }
+    }
+
+    fun finishTour(tour: Tour) = tours.markSeen(tour.settledByFinishing())
+
+    /** Skipping one tour skips them all: whoever skips one does not want to be shown around. */
+    fun skipTours() = tours.markSeen(Tour.entries.toSet())
+
+    fun showToursAgain() = tours.reset()
+
+    /** A tour waits until the document is loaded and nothing else is happening on the screen. */
+    private fun tourFor(document: ScanDocument, isRestored: Boolean, screen: ScreenState, seen: Set<Tour>?): Tour? {
+        if (!isRestored || seen == null || screen.isImporting || screen.newPageToEdit != null) return null
+        return tourToShow(hasPages = document.pages.isNotEmpty(), seen = seen)
     }
 
     /**
@@ -165,7 +183,12 @@ class HomeViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val container = appContainer()
-                HomeViewModel(container.documentRepository, container.pageImporter, container.pageProcessor)
+                HomeViewModel(
+                    repository = container.documentRepository,
+                    importer = container.pageImporter,
+                    processor = container.pageProcessor,
+                    tours = container.tourProgress,
+                )
             }
         }
     }

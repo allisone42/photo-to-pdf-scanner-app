@@ -10,6 +10,7 @@ import com.photopdf.converter.data.image.BitmapDecoder
 import com.photopdf.converter.data.image.PageImageStore
 import com.photopdf.converter.data.image.PageProcessor
 import com.photopdf.converter.data.image.PerspectiveCorrector
+import com.photopdf.converter.data.tour.TourProgress
 import com.photopdf.converter.domain.image.DocumentDetector
 import com.photopdf.converter.domain.image.ImageEnhancer
 import kotlinx.coroutines.CoroutineScope
@@ -50,4 +51,9 @@ class AppContainer(context: Context) {
     val pdfExporter = PdfExporter(pageProcessor, File(context.cacheDir, "exports"))
 
     val documentSaver = DocumentSaver(context.contentResolver)
+
+    val tourProgress = TourProgress(
+        preferences = context.getSharedPreferences("tours", Context.MODE_PRIVATE),
+        scope = applicationScope,
+    )
 }

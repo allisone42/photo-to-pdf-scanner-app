@@ -4,16 +4,21 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -31,10 +36,13 @@ import androidx.compose.ui.unit.dp
 import com.photopdf.converter.BuildConfig
 import com.photopdf.converter.R
 
-/** Version, privacy information and the licenses of the open-source software the app is built with. */
+/**
+ * Version, the tour of the overview, privacy information and the licenses of the open-source software
+ * the app is built with.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onShowTour: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -62,6 +70,13 @@ fun AboutScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+            Section(R.string.about_tour_title) {
+                OutlinedButton(onClick = onShowTour, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                    Icon(Icons.AutoMirrored.Outlined.HelpOutline, contentDescription = null)
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text(stringResource(R.string.about_tour_action))
+                }
             }
             Section(R.string.about_privacy_title) {
                 Paragraph(stringResource(R.string.about_privacy_offline))

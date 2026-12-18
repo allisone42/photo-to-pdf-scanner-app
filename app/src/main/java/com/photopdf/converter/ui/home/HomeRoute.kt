@@ -10,7 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.photopdf.converter.R
 import com.photopdf.converter.ui.common.BusyDialog
@@ -46,6 +49,7 @@ fun HomeRoute(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val noCameraMessage = stringResource(R.string.message_no_camera)
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
 
     val takePhoto = rememberTakePhotoLauncher(
         createTarget = homeViewModel::createCaptureFile,
@@ -62,6 +66,7 @@ fun HomeRoute(
             HomeRequest.TakePhoto -> takePhoto()
             HomeRequest.PickImages -> pickImages()
             is HomeRequest.ImportImages -> homeViewModel.importImages(pending.uris)
+            HomeRequest.ShowTour -> homeViewModel.showToursAgain()
         }
         onRequestHandled()
     }
@@ -75,6 +80,10 @@ fun HomeRoute(
 
     HomeScreen(
         state = state,
+        // Only while the overview is really in front: not during a screen transition, nor behind the camera.
+        tour = state.tour.takeIf {
+            lifecycleState.isAtLeast(Lifecycle.State.RESUMED) && exportState is ExportUiState.Hidden
+        },
         snackbarHostState = snackbarHostState,
         onAction = { action ->
             when (action) {
@@ -86,6 +95,8 @@ fun HomeRoute(
                 is HomeAction.EditPage -> onOpenEditor(EditorDestination(action.pageId, isNewPage = false))
                 is HomeAction.MovePage -> homeViewModel.movePage(action.pageId, action.offset)
                 is HomeAction.DeletePage -> homeViewModel.deletePage(action.pageId)
+                is HomeAction.FinishTour -> homeViewModel.finishTour(action.tour)
+                HomeAction.SkipTours -> homeViewModel.skipTours()
             }
         },
     )

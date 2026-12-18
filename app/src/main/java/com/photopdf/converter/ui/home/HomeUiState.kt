@@ -1,6 +1,7 @@
 package com.photopdf.converter.ui.home
 
 import android.graphics.Bitmap
+import com.photopdf.converter.data.tour.Tour
 import com.photopdf.converter.ui.common.UserMessage
 
 data class HomeUiState(
@@ -10,6 +11,8 @@ data class HomeUiState(
     /** A page that was just added and should be opened in the editor right away. */
     val newPageToEdit: NewPage? = null,
     val message: UserMessage? = null,
+    /** The tour to show, once the document is loaded and nothing else is going on. */
+    val tour: Tour? = null,
 )
 
 /** A page that was just imported, and whether it was photographed with the camera. */
@@ -34,4 +37,6 @@ sealed interface HomeAction {
     data class EditPage(val pageId: String) : HomeAction
     data class MovePage(val pageId: String, val offset: Int) : HomeAction
     data class DeletePage(val pageId: String) : HomeAction
+    data class FinishTour(val tour: Tour) : HomeAction
+    data object SkipTours : HomeAction
 }

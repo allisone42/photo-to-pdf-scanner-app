@@ -20,6 +20,10 @@ The current document is kept when the app is closed, until you start a new docum
 Touch and hold the app icon to go straight to *Take photo* or *Choose from gallery*. The ⓘ button on the
 overview shows the version, how the app handles your data, and the open-source licenses.
 
+The first time the app opens, a short tour highlights the buttons of the overview one by one. Once the first
+page is added, a second one explains the rest: editing and moving pages, *Create PDF* and *New document*.
+*Take the tour again* on the ⓘ screen shows it once more.
+
 ## Privacy
 
 - The manifest declares **no permissions**: there is no `INTERNET` permission, so nothing can leave the device.
@@ -55,9 +59,11 @@ app/      Android: data layer (files, bitmaps, export) and UI layer (Jetpack Com
 | `data.image`    | Decoding photos (with EXIF orientation), perspective correction and rendering pages (`PageProcessor`) |
 | `data.document` | `DocumentRepository` (single source of truth, saves every change), `PageImporter`, JSON session store |
 | `data.export`   | `PdfExporter` and `DocumentSaver` |
+| `data.tour`     | `TourProgress`: which tours of the overview were seen, in the app's preferences |
 | `di`            | `AppContainer`: manual dependency injection, created once by the `Application` |
 | `ui`            | Compose screens: `home` (page overview), `editor` (crop, then enhance), `export` (bottom sheet), `about` |
 | `ui.navigation` | Destinations, and `HomeRequest`: what app shortcuts and shared photos ask the overview to do |
+| `ui.tour`       | `TourOverlay`: dims the screen around one element and explains it; `tourTarget` marks the elements |
 
 The UI follows unidirectional data flow: each screen has a `ViewModel` exposing one immutable `UiState`
 as a `StateFlow` and receiving user input as a sealed `Action`. Screens are split into a *Route* (wires

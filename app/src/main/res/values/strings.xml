@@ -96,4 +96,22 @@
     <string name="about_licenses_title">Open-source licenses</string>
     <string name="about_licenses_intro">This app is built with the following open-source software, published under the Apache License 2.0:</string>
     <string name="about_license_link">Read the Apache License 2.0</string>
+    <string name="about_tour_title">Getting started</string>
+    <string name="about_tour_action">Take the tour again</string>
+
+    <!-- Tour of the overview -->
+    <string name="tour_progress">%1$d of %2$d</string>
+    <string name="tour_skip">Skip</string>
+    <string name="tour_done">Got it</string>
+    <string name="tour_take_photo_title">Photograph a page</string>
+    <string name="tour_take_photo_text">Take a photo of a page with your camera. Its edges are found automatically, and the page is straightened.</string>
+    <string name="tour_pick_images_title">Use photos you already have</string>
+    <string name="tour_pick_images_text">Pick photos from your gallery, several at once if you like. From other apps, you can send pictures here with Share.</string>
+    <string name="tour_about_text">Here you\'ll find how the app handles your data, its version and licenses, and you can take this tour again.</string>
+    <string name="tour_page_title">Your page</string>
+    <string name="tour_page_text">Tap a page to adjust its corners, filter or rotation. Touch and hold it, then drag, to change the order. Its ⋮ menu also lets you delete it.</string>
+    <string name="tour_add_pages_title">More pages</string>
+    <string name="tour_add_pages_text">Add more pages with the camera or from your gallery. They\'re added at the end.</string>
+    <string name="tour_create_pdf_text">When all pages are ready, create the PDF here. Choose a name and page size, then save it or share it right away.</string>
+    <string name="tour_new_document_text">Start the next document here. The current pages are removed; PDFs you\'ve already saved are kept.</string>
 </resources>

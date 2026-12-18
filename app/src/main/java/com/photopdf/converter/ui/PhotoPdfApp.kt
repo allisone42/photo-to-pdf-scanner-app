@@ -43,7 +43,10 @@ fun PhotoPdfApp(homeRequests: HomeRequests) {
             )
         }
         composable<AboutDestination> {
-            AboutScreen(onBack = { navController.popBackStack() })
+            AboutScreen(
+                onBack = { navController.popBackStack() },
+                onShowTour = { homeRequests.send(HomeRequest.ShowTour) },
+            )
         }
     }
 }

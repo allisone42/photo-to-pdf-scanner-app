@@ -18,6 +18,9 @@ sealed interface HomeRequest {
 
     /** Adds images that another app shared with this one. */
     data class ImportImages(val uris: List<Uri>) : HomeRequest
+
+    /** Shows the tours of the overview again, from the About screen. */
+    data object ShowTour : HomeRequest
 }
 
 /** Holds the request waiting for the home screen, which marks it as handled once it has acted on it. */

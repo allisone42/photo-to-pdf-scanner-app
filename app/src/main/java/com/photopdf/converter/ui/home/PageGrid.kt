@@ -51,13 +51,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.photopdf.converter.R
+import com.photopdf.converter.ui.tour.TourTargets
+import com.photopdf.converter.ui.tour.tourTarget
 
 /**
  * The pages of the document as cards, in PDF order. A page is moved by touching and holding it, then dragging it;
  * the page menu offers the same as single steps, which also works with a screen reader.
  */
 @Composable
-fun PageGrid(pages: List<PageItem>, onAction: (HomeAction) -> Unit, modifier: Modifier = Modifier) {
+fun PageGrid(
+    pages: List<PageItem>,
+    tourTargets: TourTargets<HomeTourTarget>,
+    onAction: (HomeAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val gridState = rememberLazyGridState()
     val haptics = LocalHapticFeedback.current
     val dragState = rememberPageDragState(gridState, firstPageIndex = FIRST_PAGE_INDEX) { pageId, offset ->
@@ -110,7 +117,8 @@ fun PageGrid(pages: List<PageItem>, onAction: (HomeAction) -> Unit, modifier: Mo
                 onAction = onCardAction,
                 modifier = Modifier
                     .draggablePage(dragState, page.id)
-                    .then(placement),
+                    .then(placement)
+                    .then(if (page.number == 1) Modifier.tourTarget(tourTargets, HomeTourTarget.FirstPage) else Modifier),
             )
         }
     }

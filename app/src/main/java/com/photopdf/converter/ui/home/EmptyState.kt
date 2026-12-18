@@ -34,10 +34,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.photopdf.converter.R
+import com.photopdf.converter.ui.tour.TourTargets
+import com.photopdf.converter.ui.tour.tourTarget
 
 /** The welcome screen shown while the document has no pages. */
 @Composable
-fun EmptyState(onTakePhoto: () -> Unit, onPickImages: () -> Unit, modifier: Modifier = Modifier) {
+fun EmptyState(
+    onTakePhoto: () -> Unit,
+    onPickImages: () -> Unit,
+    tourTargets: TourTargets<HomeTourTarget>,
+    modifier: Modifier = Modifier,
+) {
     BoxWithConstraints(modifier) {
         Column(
             modifier = Modifier
@@ -71,7 +78,8 @@ fun EmptyState(onTakePhoto: () -> Unit, onPickImages: () -> Unit, modifier: Modi
                     onClick = onTakePhoto,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = ButtonHeight),
+                        .heightIn(min = ButtonHeight)
+                        .tourTarget(tourTargets, HomeTourTarget.TakePhoto),
                 ) {
                     Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
@@ -82,7 +90,8 @@ fun EmptyState(onTakePhoto: () -> Unit, onPickImages: () -> Unit, modifier: Modi
                     onClick = onPickImages,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = ButtonHeight),
+                        .heightIn(min = ButtonHeight)
+                        .tourTarget(tourTargets, HomeTourTarget.PickImages),
                 ) {
                     Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))

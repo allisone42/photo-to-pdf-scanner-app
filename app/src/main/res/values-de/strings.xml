@@ -96,4 +96,22 @@
     <string name="about_licenses_title">Open-Source-Lizenzen</string>
     <string name="about_licenses_intro">Diese App nutzt folgende Open-Source-Software, veröffentlicht unter der Apache License 2.0:</string>
     <string name="about_license_link">Apache License 2.0 lesen</string>
+    <string name="about_tour_title">Erste Schritte</string>
+    <string name="about_tour_action">Einführung noch einmal ansehen</string>
+
+    <!-- Tour of the overview -->
+    <string name="tour_progress">%1$d von %2$d</string>
+    <string name="tour_skip">Überspringen</string>
+    <string name="tour_done">Verstanden</string>
+    <string name="tour_take_photo_title">Seite fotografieren</string>
+    <string name="tour_take_photo_text">Fotografiere eine Seite mit der Kamera. Die Ränder werden automatisch erkannt, und die Seite wird gerade ausgerichtet.</string>
+    <string name="tour_pick_images_title">Vorhandene Fotos nutzen</string>
+    <string name="tour_pick_images_text">Wähle Fotos aus deiner Galerie, gern auch mehrere auf einmal. Aus anderen Apps schickst du Bilder über „Teilen“ hierher.</string>
+    <string name="tour_about_text">Hier findest du Datenschutz, Version und Lizenzen, und du kannst dir diese Einführung noch einmal ansehen.</string>
+    <string name="tour_page_title">Deine Seite</string>
+    <string name="tour_page_text">Tippe auf eine Seite, um Ecken, Filter oder Drehung anzupassen. Halte sie gedrückt und ziehe sie, um die Reihenfolge zu ändern. Über ⋮ kannst du sie auch löschen.</string>
+    <string name="tour_add_pages_title">Weitere Seiten</string>
+    <string name="tour_add_pages_text">Füge mit Kamera oder Galerie weitere Seiten hinzu. Sie kommen ans Ende des Dokuments.</string>
+    <string name="tour_create_pdf_text">Wenn alle Seiten fertig sind, erstellst du hier das PDF. Du wählst Namen und Seitengröße und kannst es speichern oder direkt teilen.</string>
+    <string name="tour_new_document_text">Hier beginnst du das nächste Dokument. Die aktuellen Seiten werden entfernt, bereits gespeicherte PDFs bleiben erhalten.</string>
 </resources>
