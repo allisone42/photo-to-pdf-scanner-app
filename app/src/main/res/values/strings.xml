@@ -96,6 +96,8 @@
     <string name="about_licenses_title">Open-source licenses</string>
     <string name="about_licenses_intro">This app is built with the following open-source software, published under the Apache License 2.0:</string>
     <string name="about_license_link">Read the Apache License 2.0</string>
+    <string name="about_font_license">The typeface is Instrument Sans, © 2022 The Instrument Sans Project Authors, published under the SIL Open Font License 1.1.</string>
+    <string name="about_font_license_link">Read the SIL Open Font License</string>
     <string name="about_tour_title">Getting started</string>
     <string name="about_tour_action">Take the tour again</string>
 

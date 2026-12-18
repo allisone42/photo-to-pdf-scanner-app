@@ -64,6 +64,7 @@ app/      Android: data layer (files, bitmaps, export) and UI layer (Jetpack Com
 | `ui`            | Compose screens: `home` (page overview), `editor` (crop, then enhance), `export` (bottom sheet), `about` |
 | `ui.navigation` | Destinations, and `HomeRequest`: what app shortcuts and shared photos ask the overview to do |
 | `ui.tour`       | `TourOverlay`: dims the screen around one element and explains it; `tourTarget` marks the elements |
+| `ui.theme`      | Colour schemes and type scale in the icon's colours and Instrument Sans |
 
 The UI follows unidirectional data flow: each screen has a `ViewModel` exposing one immutable `UiState`
 as a `StateFlow` and receiving user input as a sealed `Action`. Screens are split into a *Route* (wires
@@ -138,6 +139,15 @@ Minimum Android version: 8.0 (API 26). The app is available in English and Germa
 
 The app ID is `de.pixelentdecker.blattpdf`. Once the app is published on Google Play, this ID can never change.
 The code keeps its own package name, `com.photopdf.converter`, which users never see.
+
+## Look
+
+The app wears the colours of its icon, kept plain: moss green for buttons and highlights, a warm paper white
+as the background (a dark forest tone in dark mode), and the ochre of the icon's *PDF* band for the one action
+that makes the PDF. It does not take on the wallpaper colours, so it looks the same on every phone. The colour
+schemes in `ui/theme/Color.kt` keep Material 3's tone steps, so text has Material's contrast on every
+background. The typeface is Instrument Sans (SIL Open Font License 1.1), the font of the icon's *PDF* and of
+the Pixelentdecker website.
 
 ## App icon
 

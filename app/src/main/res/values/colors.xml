@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="window_background">#FFFBF8FF</color>
+    <!-- The surface colour of the light theme (ui/theme/Color.kt): warm paper white. -->
+    <color name="window_background">#FFFBF9F2</color>
     <!-- The shortcuts match the app icon: a cream symbol on its moss green. -->
     <color name="shortcut_background">#FF4E7D3A</color>
     <color name="shortcut_foreground">#FFF3ECD0</color>

@@ -14,7 +14,6 @@ import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -191,7 +190,9 @@ private fun HomeBottomBar(tourTargets: TourTargets<HomeTourTarget>, onAction: (H
                 modifier = Modifier.tourTarget(tourTargets, HomeTourTarget.CreatePdf),
                 icon = { Icon(Icons.Outlined.PictureAsPdf, contentDescription = null) },
                 text = { Text(stringResource(R.string.action_create_pdf)) },
-                containerColor = BottomAppBarDefaults.bottomAppBarFabColor,
+                // The ochre of the PDF band in the app icon marks the action that makes the PDF.
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation(),
             )
         },

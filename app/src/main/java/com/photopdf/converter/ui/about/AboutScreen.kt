@@ -38,7 +38,7 @@ import com.photopdf.converter.R
 
 /**
  * Version, the tour of the overview, privacy information and the licenses of the open-source software
- * the app is built with.
+ * and the typeface the app is built with.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,7 +86,9 @@ fun AboutScreen(onBack: () -> Unit, onShowTour: () -> Unit) {
             Section(R.string.about_licenses_title) {
                 Paragraph(stringResource(R.string.about_licenses_intro))
                 OpenSourceSoftware.forEach { name -> Paragraph("•  $name") }
-                LicenseLink()
+                LicenseLink(R.string.about_license_link, APACHE_LICENSE_URL)
+                Paragraph(stringResource(R.string.about_font_license))
+                LicenseLink(R.string.about_font_license_link, OPEN_FONT_LICENSE_URL)
             }
         }
     }
@@ -105,22 +107,22 @@ private fun Paragraph(text: String) {
     Text(text, style = MaterialTheme.typography.bodyMedium)
 }
 
-/** Opens the license text in the browser; the app itself has no internet access. */
+/** Opens a license text in the browser; the app itself has no internet access. */
 @Composable
-private fun LicenseLink() {
+private fun LicenseLink(@StringRes label: Int, url: String) {
     val uriHandler = LocalUriHandler.current
-    val label = stringResource(R.string.about_license_link)
+    val text = stringResource(label)
     val linkStyle = TextLinkStyles(
         SpanStyle(color = MaterialTheme.colorScheme.primary, textDecoration = TextDecoration.Underline),
     )
-    val text = buildAnnotatedString {
-        val link = LinkAnnotation.Url(APACHE_LICENSE_URL, linkStyle) {
+    val linkText = buildAnnotatedString {
+        val link = LinkAnnotation.Url(url, linkStyle) {
             // Without a browser there is nothing to open the link with.
-            runCatching { uriHandler.openUri(APACHE_LICENSE_URL) }
+            runCatching { uriHandler.openUri(url) }
         }
-        withLink(link) { append(label) }
+        withLink(link) { append(text) }
     }
-    Text(text, style = MaterialTheme.typography.bodyMedium)
+    Text(linkText, style = MaterialTheme.typography.bodyMedium)
 }
 
 /** The open-source software in the app, all published under the Apache License 2.0. */
@@ -131,3 +133,4 @@ private val OpenSourceSoftware = listOf(
 )
 
 private const val APACHE_LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
+private const val OPEN_FONT_LICENSE_URL = "https://openfontlicense.org"

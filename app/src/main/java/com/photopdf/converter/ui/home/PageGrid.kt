@@ -2,7 +2,6 @@ package com.photopdf.converter.ui.home
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -128,11 +127,11 @@ fun PageGrid(
 private fun PageCard(page: PageItem, onAction: (HomeAction) -> Unit, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.page_label, page.number)
     Card(onClick = { onAction(HomeAction.EditPage(page.id)) }, modifier = modifier) {
+        // The page lies directly on the card, a sheet of paper on the table.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(PAGE_ASPECT_RATIO)
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .aspectRatio(PAGE_ASPECT_RATIO),
             contentAlignment = Alignment.Center,
         ) {
             if (page.thumbnail != null) {

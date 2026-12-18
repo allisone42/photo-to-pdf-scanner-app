@@ -96,6 +96,8 @@
     <string name="about_licenses_title">Open-Source-Lizenzen</string>
     <string name="about_licenses_intro">Diese App nutzt folgende Open-Source-Software, veröffentlicht unter der Apache License 2.0:</string>
     <string name="about_license_link">Apache License 2.0 lesen</string>
+    <string name="about_font_license">Die Schrift ist Instrument Sans, © 2022 The Instrument Sans Project Authors, veröffentlicht unter der SIL Open Font License 1.1.</string>
+    <string name="about_font_license_link">SIL Open Font License lesen</string>
     <string name="about_tour_title">Erste Schritte</string>
     <string name="about_tour_action">Einführung noch einmal ansehen</string>
 

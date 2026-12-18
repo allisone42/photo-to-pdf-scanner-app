@@ -191,7 +191,8 @@ private fun Spotlight(hole: Rect, highlight: TourHighlight, onTap: () -> Unit) {
         animationSpec = infiniteRepeatable(tween(PULSE_MILLIS, easing = LinearOutSlowInEasing), RepeatMode.Restart),
         label = "pulse",
     )
-    val ringColor = MaterialTheme.colorScheme.inversePrimary
+    // A light green in both light and dark mode, so the ring stands out on the dimmed screen.
+    val ringColor = MaterialTheme.colorScheme.primaryFixedDim
     val currentOnTap by rememberUpdatedState(onTap)
 
     Canvas(

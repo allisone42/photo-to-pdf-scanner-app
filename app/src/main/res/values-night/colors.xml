@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="window_background">#FF121318</color>
+    <!-- The surface colour of the dark theme (ui/theme/Color.kt): a dark forest tone. -->
+    <color name="window_background">#FF11140E</color>
 </resources>
