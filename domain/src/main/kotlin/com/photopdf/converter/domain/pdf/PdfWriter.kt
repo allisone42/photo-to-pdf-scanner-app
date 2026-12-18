@@ -117,7 +117,7 @@ class PdfWriter(
     private fun writeText(text: String) = out.write(text.toByteArray(Charsets.US_ASCII))
 
     private companion object {
-        const val DEFAULT_PRODUCER = "Photo to PDF"
+        const val DEFAULT_PRODUCER = "BlattPDF"
         const val CATALOG_ID = 1
         const val PAGE_TREE_ID = 2
         const val FIRST_FREE_ID = 3

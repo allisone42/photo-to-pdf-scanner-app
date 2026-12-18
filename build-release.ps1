@@ -13,7 +13,7 @@ $keystore = Join-Path $root 'signing\photo-pdf-release.jks'
 $keyAlias = 'photo-pdf'
 $releaseDir = Join-Path $root 'app\build\outputs\apk\release'
 $unsignedApk = Join-Path $releaseDir 'app-release-unsigned.apk'
-$signedApk = Join-Path $releaseDir 'PhotoToPdf.apk'
+$signedApk = Join-Path $releaseDir 'BlattPDF.apk'
 
 $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $env:LOCALAPPDATA 'Android\Sdk' }
 $buildTools = Get-ChildItem (Join-Path $sdk 'build-tools') -Directory |
@@ -29,7 +29,7 @@ function Assert-Success([string] $step) {
 if (-not (Test-Path $keystore)) {
     Write-Host "Creating your signing key. Choose a password and type it twice (it is not shown)." -ForegroundColor Cyan
     New-Item -ItemType Directory -Force (Split-Path $keystore) | Out-Null
-    & $keytool -genkeypair -keystore $keystore -alias $keyAlias -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Photo to PDF'
+    & $keytool -genkeypair -keystore $keystore -alias $keyAlias -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=BlattPDF'
     Assert-Success 'Creating the key'
 }
 

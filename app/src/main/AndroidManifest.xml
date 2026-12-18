@@ -33,7 +33,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Images shared from other apps ("Share → Photo to PDF") become new pages. -->
+            <!-- Images shared from other apps ("Share → BlattPDF") become new pages. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

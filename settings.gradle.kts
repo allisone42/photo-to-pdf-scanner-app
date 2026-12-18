@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PhotoToPdf"
+rootProject.name = "BlattPDF"
 
 include(":app")
 include(":domain")

@@ -82,7 +82,7 @@ class PdfWriterTest {
     fun `document info records the producer and creation date`() {
         val pdf = writePdf(pageCount = 1)
 
-        assertTrue(pdf.contains("/Producer (Photo to PDF) /CreationDate (D:20261210143000Z)"))
+        assertTrue(pdf.contains("/Producer (BlattPDF) /CreationDate (D:20261210143000Z)"))
     }
 
     @Test

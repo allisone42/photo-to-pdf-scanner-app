@@ -9,8 +9,9 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // Also named in res/xml/shortcuts.xml; ShortcutsTest checks that both match.
-        applicationId = "com.photopdf.converter"
+        // The app's ID on Google Play: it can never change once the app is published. The code keeps its own
+        // package (namespace above). Also named in res/xml/shortcuts.xml; ShortcutsTest checks that both match.
+        applicationId = "de.pixelentdecker.blattpdf"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

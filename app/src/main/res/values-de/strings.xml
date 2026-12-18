@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Foto zu PDF</string>
+    <string name="app_name">BlattPDF</string>
 
     <!-- Home -->
     <string name="home_empty_title">Aus Fotos werden saubere PDFs</string>

@@ -14,7 +14,7 @@
         <intent
             android:action="com.photopdf.converter.action.TAKE_PHOTO"
             android:targetClass="com.photopdf.converter.MainActivity"
-            android:targetPackage="com.photopdf.converter" />
+            android:targetPackage="de.pixelentdecker.blattpdf" />
     </shortcut>
     <shortcut
         android:shortcutId="pick_images"
@@ -25,6 +25,6 @@
         <intent
             android:action="com.photopdf.converter.action.PICK_IMAGES"
             android:targetClass="com.photopdf.converter.MainActivity"
-            android:targetPackage="com.photopdf.converter" />
+            android:targetPackage="de.pixelentdecker.blattpdf" />
     </shortcut>
 </shortcuts>

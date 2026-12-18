@@ -1,4 +1,4 @@
-# Photo to PDF
+# BlattPDF
 
 An Android app that turns photos of paper documents into clean PDF files.
 Everything happens on the phone: the app has no internet access and asks for no permissions.
@@ -118,7 +118,7 @@ The release build is smaller and faster than the debug build (1.7 MB instead of 
 
 The first run creates your signing key in `signing\photo-pdf-release.jks` and asks you to choose its password.
 Every run asks for that password when signing; it is not stored anywhere. The signed APK is written to
-`app\build\outputs\apk\release\PhotoToPdf.apk`.
+`app\build\outputs\apk\release\BlattPDF.apk`.
 
 Keep a backup of the key file and the password. An update can only be installed over the app on a phone
 if it is signed with the same key; otherwise the app has to be uninstalled first, which deletes its pages.
@@ -129,6 +129,9 @@ attachments) and open it. Android asks to allow installing apps from that source
 about an unknown developer: choose *More details*, then *Install anyway*.
 
 Minimum Android version: 8.0 (API 26). The app is available in English and German.
+
+The app ID is `de.pixelentdecker.blattpdf`. Once the app is published on Google Play, this ID can never change.
+The code keeps its own package name, `com.photopdf.converter`, which users never see.
 
 ## App icon
 
