@@ -124,8 +124,13 @@ The release build is smaller and faster than the debug build (1.7 MB instead of 
 ```
 
 The first run creates your signing key in `signing\photo-pdf-release.jks` and asks you to choose its password.
-Every run asks for that password when signing; it is not stored anywhere. The signed APK is written to
-`app\build\outputs\apk\release\BlattPDF.apk`.
+Every run asks for that password twice, once for each file it signs; it is not stored anywhere:
+
+- `app\build\outputs\apk\release\BlattPDF.apk`, to install directly on a phone
+- `app\build\outputs\bundle\release\BlattPDF.aab`, the app bundle to upload to Google Play. On Play your key is
+  the *upload key*: Google signs the app for users with its own app signing key (Play App Signing).
+
+Raise `versionCode` in `app/build.gradle.kts` before each new upload; Play refuses a version code it has seen.
 
 Keep a backup of the key file and the password. An update can only be installed over the app on a phone
 if it is signed with the same key; otherwise the app has to be uninstalled first, which deletes its pages.
